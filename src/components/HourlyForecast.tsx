@@ -5,7 +5,7 @@ import WeatherIcon from "./WeatherIcon";
 
 type Props = {};
 
-export default function DailyForecast({}: Props) {
+export default function HourlyForecast({}: Props) {
   const { data } = useSuspenseQuery({
     queryKey: ["weather"],
     queryFn: () => getWeather({ lat: 30, lon: 50 }),
