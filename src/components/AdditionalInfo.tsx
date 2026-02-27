@@ -10,13 +10,16 @@ import CloudCoverIcon from "../assets/cloud-snowfall-svgrepo-com.svg?react";
 import DewPointIcon from "../assets/dew-point-filled-svgrepo-com.svg?react";
 import WindDirectionIcon from "../assets/anemometer-svgrepo-com.svg?react";
 import UpArrow from "../assets/up-arrow-svgrepo-com.svg?react";
+import type { Coords } from "../types";
 
-type Props = {};
+type Props = {
+  coords: Coords;
+};
 
-export default function AdditionalInfo({}: Props) {
+export default function CurrentWeather({ coords }: Props) {
   const { data } = useSuspenseQuery({
-    queryKey: ["weather"],
-    queryFn: () => getWeather({ lat: 30, lon: 50 }),
+    queryKey: ["weather", coords],
+    queryFn: () => getWeather({ lat: coords.lat, lon: coords.lon }),
   });
 
   return (

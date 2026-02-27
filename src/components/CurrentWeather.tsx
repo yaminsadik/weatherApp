@@ -2,13 +2,16 @@ import Card from "./Card";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { getWeather } from "../api";
 import WeatherIcon from "./WeatherIcon";
+import type { Coords } from "../types";
 
-type Props = {};
+type Props = {
+  coords: Coords;
+};
 
-export default function CurrentWeather({}: Props) {
+export default function CurrentWeather({ coords }: Props) {
   const { data } = useSuspenseQuery({
-    queryKey: ["weather"],
-    queryFn: () => getWeather({ lat: 30, lon: 50 }),
+    queryKey: ["weather", coords],
+    queryFn: () => getWeather({ lat: coords.lat, lon: coords.lon }),
   });
   return (
     <div>
@@ -27,7 +30,10 @@ export default function CurrentWeather({}: Props) {
             })}
           </h2>
           <h2 className="text-6xl font-semibold"> {data.current.temp} °F</h2>
-          <WeatherIcon src={data.current.weather[0].icon} className="size-14 mx-auto" />
+          <WeatherIcon
+            src={data.current.weather[0].icon}
+            className="size-14 mx-auto"
+          />
           <p className="capitalize"> {data.current.weather[0].description}</p>
         </div>
 
